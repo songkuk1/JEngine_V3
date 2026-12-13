@@ -5,9 +5,9 @@ class FDynamicRHI
 {
 
 public:
-	virtual ~FDynamicRHI() = 0;
-	virtual Init() = 0;
-	
+	virtual ~FDynamicRHI() {}
+	virtual void Init() = 0;
+	virtual void Shutdown() = 0;
 
 };
 
