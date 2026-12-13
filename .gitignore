@@ -14,3 +14,15 @@ x64/
 *.pdb
 *.ilk
 *.exe
+
+# premake 생성물 (premake5.lua로 다시 만든다)
+*.sln
+*.slnx
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+Binaries/
+Intermediate/
+
+# 저장소에 포함하는 도구 (위의 *.exe 규칙 예외)
+!JEngine/Tools/premake/premake5.exe
