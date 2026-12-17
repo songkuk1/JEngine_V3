@@ -1,4 +1,5 @@
 #include "D3D11DynamicRHI.h"
+#include "D3D11Viewport.h"
 
 void FD3D11DynamicRHI::Init()
 {
@@ -79,4 +80,9 @@ void FD3D11DynamicRHI::Shutdown()
     Device.Reset();
     Adapter.Reset();
     DXGIFactory.Reset();
+}
+
+FRHIViewport* FD3D11DynamicRHI::RHICreateViewport(void* WindowHandle, uint32_t SizeX, uint32_t SizeY)
+{
+    return new FD3D11Viewport(this, static_cast<HWND>(WindowHandle), SizeX, SizeY);
 }

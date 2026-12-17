@@ -7,6 +7,8 @@
 
 using Microsoft::WRL::ComPtr;
 
+class FRHIViewport;
+
 class FD3D11DynamicRHI : public FDynamicRHI
 {
 public:
@@ -23,5 +25,7 @@ private:
 	ComPtr<ID3D11Device>        Device;
 	ComPtr<ID3D11DeviceContext> Context;
 	D3D_FEATURE_LEVEL           FeatureLevel = D3D_FEATURE_LEVEL_11_0;
+
+	virtual FRHIViewport* RHICreateViewport(void* WindowHandle, uint32_t SizeX, uint32_t SizeY) override;
 
 };

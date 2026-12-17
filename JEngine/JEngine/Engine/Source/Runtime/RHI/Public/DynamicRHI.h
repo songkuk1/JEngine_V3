@@ -1,5 +1,7 @@
 #pragma once
+#include <cstdint>
 
+class FRHIViewport;
 
 class FDynamicRHI
 {
@@ -8,6 +10,7 @@ public:
 	virtual ~FDynamicRHI() {}
 	virtual void Init() = 0;
 	virtual void Shutdown() = 0;
+	virtual FRHIViewport* RHICreateViewport(void* WindowHandle, uint32_t W, uint32_t H) = 0;
 
 };
 
