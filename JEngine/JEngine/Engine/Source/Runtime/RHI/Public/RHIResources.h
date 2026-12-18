@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-class FRHIViewport
+class RHI_API FRHIViewport
 {
 public:
 	virtual ~FRHIViewport() {}

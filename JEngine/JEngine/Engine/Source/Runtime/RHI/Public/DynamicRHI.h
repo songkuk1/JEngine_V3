@@ -3,7 +3,7 @@
 
 class FRHIViewport;
 
-class FDynamicRHI
+class RHI_API FDynamicRHI
 {
 
 public:
@@ -14,9 +14,9 @@ public:
 
 };
 
-extern FDynamicRHI* GDynamicRHI;
-void RHIInit();
-void RHIExit();
+extern RHI_API FDynamicRHI* GDynamicRHI;
+RHI_API void RHIInit();
+RHI_API void RHIExit();
 
 //어떤 FDynamicRHI을 상속받은 클래스를 new 할지를 결정해주는 함수
 FDynamicRHI* PlatformCreateDynamicRHI();
