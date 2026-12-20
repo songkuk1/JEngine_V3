@@ -5,6 +5,9 @@
 #define NOMINMAX
 #endif
 #include <Windows.h>
+#include "LaunchEngineLoop.h"
+#include "Editor/EditorEngine.h" 
+
 
 namespace
 {
@@ -60,6 +63,10 @@ namespace
 
 int main()
 {
+	FEngineLoop GEnigne;
+	GEnigne.Init(new UEditorEngine());
+
+
 	HINSTANCE hInstance = GetModuleHandleW(nullptr);
 
 	HWND hWnd = CreateEditorWindow(hInstance, 1280, 720);
@@ -95,7 +102,13 @@ int main()
 		}
 
 		// TODO: 여기서 엔진 Tick과 렌더링을 수행한다
+
+		GEnigne.mainLoop();
+
+
 	}
+
+	GEnigne.Exit();
 
 	UnregisterClassW(WindowClassName, hInstance);
 	return 0;
