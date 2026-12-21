@@ -11,7 +11,7 @@ public:
 	virtual ~UEngine();
 
 	virtual void Init() = 0;
-	virtual void Tick() = 0;
+	virtual void Tick(float deltaTime) = 0;
 
 
 	FWorldContext& CreateNewWorldContext(EWorldType World);

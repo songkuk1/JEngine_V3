@@ -7,5 +7,6 @@ class ENGINE_API GameEngine : public UEngine
 {
 public:
 	virtual void Init() override;
+	virtual void Tick(float deltaTime) override;
 
 };

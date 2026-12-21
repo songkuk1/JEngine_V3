@@ -10,7 +10,7 @@ class UEditorEngine :public UEngine
 {
 public:
 	virtual void Init() override;
-	virtual void Tick() override;
+	virtual void Tick(float deltaTime) override;
 
 private:
 	

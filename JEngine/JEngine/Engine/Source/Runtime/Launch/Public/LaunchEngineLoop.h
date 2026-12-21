@@ -15,7 +15,7 @@ public:
 
 private:
 	void Tick();
-
+	double LastTime = 0.0f;
 
 
 

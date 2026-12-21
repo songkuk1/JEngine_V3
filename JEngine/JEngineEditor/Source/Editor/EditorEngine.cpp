@@ -10,7 +10,7 @@ void UEditorEngine::Init()
 	InitialWorldContext.SetWorld(UWorld::CreateWorld(EWorldType::Editor));
 }
 
-void UEditorEngine::Tick()
+void UEditorEngine::Tick(float deltaTime)
 {
 	for(auto& e : WorldContexts)
 	{
