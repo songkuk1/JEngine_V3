@@ -5,8 +5,6 @@ void AActor::RegisterAllComponents(UWorld* InWorld)
 	for(UActorComponent* Component : OwnedComponents)
 	{
 
-
-
 	}
 
 

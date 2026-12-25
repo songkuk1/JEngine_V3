@@ -9,7 +9,10 @@ class UPrimitiveComponent : public USceneComponent
 public:
 	FPrimitiveSceneProxy* SceneProxy;
 	FPrimitiveSceneProxy* CreateSceneProxy();
+
+	//렌더링 데이터 만들기를 시작하는 함수
+	virtual void CreateRenderState() override;
+	virtual void DestroyRenderState() override;
 private:
-	void RegisterComponentWithWorld(UWorld* InWorld);
 
 };

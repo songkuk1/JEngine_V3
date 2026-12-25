@@ -23,3 +23,8 @@ void FScene::RemovePrimitive(UPrimitiveComponent* Component)
 	delete Proxy;
 
 }
+
+FSceneInterface* AllocateScene()
+{
+	return new FScene();
+}
