@@ -19,6 +19,10 @@ public:
 	ID3D11DeviceContext* GetContext() const { return Context.Get(); }
 	IDXGIFactory1*       GetFactory() const { return DXGIFactory.Get(); }
 
+	virtual void RHIBeginDrawingViewport(FRHIViewport* InViewport);
+	virtual void RHIEndDrawingViewport(FRHIViewport* InViewport);
+	virtual void RHIClearViewport(FRHIViewport* InViewport, const float Color[4]) override;
+
 private:
 	ComPtr<IDXGIFactory1>       DXGIFactory;
 	ComPtr<IDXGIAdapter1>       Adapter;

@@ -12,6 +12,8 @@ UEngine::~UEngine()
 		delete Context->World;
 		delete Context;
 	}
+
+	delete Viewport;
 }
 
 FWorldContext& UEngine::CreateNewWorldContext(EWorldType WorldType)

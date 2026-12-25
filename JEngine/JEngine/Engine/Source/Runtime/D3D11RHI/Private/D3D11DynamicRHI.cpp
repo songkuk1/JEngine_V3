@@ -82,6 +82,34 @@ void FD3D11DynamicRHI::Shutdown()
     DXGIFactory.Reset();
 }
 
+void FD3D11DynamicRHI::RHIBeginDrawingViewport(FRHIViewport* InViewport)
+{
+    FD3D11Viewport* Viewport = static_cast<FD3D11Viewport*>(InViewport);
+
+    ID3D11RenderTargetView* RTV = Viewport->GetBackBufferRTV();
+    Context->OMSetRenderTargets(1, &RTV, nullptr);
+
+    D3D11_VIEWPORT VP = {};
+    VP.Width = (float)Viewport->GetSizeX();
+    VP.Height = (float)Viewport->GetSizeY();
+    VP.MaxDepth = 1.0f;
+    Context->RSSetViewports(1, &VP);
+
+}
+
+void FD3D11DynamicRHI::RHIEndDrawingViewport(FRHIViewport* InViewport)
+{
+    FD3D11Viewport* Viewport = static_cast<FD3D11Viewport*>(InViewport);
+
+    Viewport->Present(true);
+}
+
+void FD3D11DynamicRHI::RHIClearViewport(FRHIViewport* InViewport, const float Color[4])
+{
+    FD3D11Viewport* Viewport = static_cast<FD3D11Viewport*>(InViewport);
+    Context->ClearRenderTargetView(Viewport->GetBackBufferRTV(), Color);
+}
+
 FRHIViewport* FD3D11DynamicRHI::RHICreateViewport(void* WindowHandle, uint32_t SizeX, uint32_t SizeY)
 {
     return new FD3D11Viewport(this, static_cast<HWND>(WindowHandle), SizeX, SizeY);

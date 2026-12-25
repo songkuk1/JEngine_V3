@@ -76,9 +76,18 @@ void FD3D11Viewport::Resize(uint32_t InWidth, uint32_t InHeight)
 
 void FD3D11Viewport::Present(bool bVSync)
 {
+	if (!Swapchain)
+		return;
+	//첫 번째 인자(SyncInterval): 1이면 모니터 주사율에 맞춰 표시, 0이면 기다리지 않음
+	HRESULT hr = Swapchain->Present(1,0);
 
-
+	if (FAILED(hr))
+	{
+		
+	}
 }
+
+
 
 void FD3D11Viewport::CreateBackBufferResources()
 {

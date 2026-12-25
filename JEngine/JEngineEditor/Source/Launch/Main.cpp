@@ -63,13 +63,19 @@ namespace
 
 int main()
 {
-	FEngineLoop GEnigne;
-	GEnigne.Init(new UEditorEngine());
-
-
 	HINSTANCE hInstance = GetModuleHandleW(nullptr);
-
 	HWND hWnd = CreateEditorWindow(hInstance, 1280, 720);
+
+
+
+	FEngineLoop GEnigne;
+	//지금은 에디터 엔진으로 고정, 나중에 게임 엔진 버전으로 갈라지게 만들어야함
+	GEnigne.Init(new UEditorEngine(hWnd, 1280, 720));
+
+
+	
+
+	
 	if (hWnd == nullptr)
 	{
 		MessageBoxW(nullptr, L"창 생성 실패", WindowTitle, MB_OK | MB_ICONERROR);

@@ -12,6 +12,9 @@ public:
 	virtual void Shutdown() = 0;
 	virtual FRHIViewport* RHICreateViewport(void* WindowHandle, uint32_t W, uint32_t H) = 0;
 
+	virtual void RHIBeginDrawingViewport(FRHIViewport* InViewport) = 0;
+	virtual void RHIEndDrawingViewport(FRHIViewport* InViewport) = 0;
+	virtual void RHIClearViewport(FRHIViewport* InViewport, const float Color[4]) = 0;
 };
 
 extern RHI_API FDynamicRHI* GDynamicRHI;

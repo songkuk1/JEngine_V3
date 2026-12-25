@@ -1,5 +1,6 @@
 #include "LaunchEngineLoop.h"
 #include "Engine/Engine.h"
+#include "DynamicRHI.h"  
 
 #include <chrono>
 
@@ -15,6 +16,8 @@ namespace
 
 void FEngineLoop::Init(UEngine* InEngine)
 {
+	RHIInit();
+
 	GEngine = InEngine;
 	GEngine->Init();
 
@@ -40,4 +43,6 @@ void FEngineLoop::Exit()
 {
 	delete GEngine;
 	GEngine = nullptr;
+
+	RHIExit();
 }

@@ -18,6 +18,12 @@ public:
 	virtual void Resize(uint32_t InWidth, uint32_t InHeight) override;
 	virtual void Present(bool bVSync) override;
 	
+	ID3D11RenderTargetView* GetBackBufferRTV() const { return BackBufferRTV.Get(); }
+	uint32_t GetSizeX() const { return SizeX; };
+	uint32_t GetSizeY() const { return SizeY; };
+
+
+
 
 private:
 	void CreateBackBufferResources();
