@@ -22,3 +22,4 @@ void RHIExit()
 	delete GDynamicRHI;
 	GDynamicRHI = nullptr;
 }
+

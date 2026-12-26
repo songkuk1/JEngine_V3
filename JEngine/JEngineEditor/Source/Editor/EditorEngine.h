@@ -2,7 +2,8 @@
 #include "Engine/Engine.h"
 #include "Engine/WorldContext.h"
 #include "Containers/Containers.h"
-
+#include "EditorViewportClient.h"
+#include "RHIResources.h"
 
 
 //에디터용 엔진
@@ -24,6 +25,14 @@ private:
 	void* WindowHandle = nullptr;    
 	uint32_t Width = 0;
 	uint32_t Height = 0;
+	FEditorViewportClient ViewportClient;
+
+	FRHIVertexShader* VertexShader = nullptr;
+	FRHIPixelShader* PixelShader = nullptr;
+	FRHIVertexDeclaration* VertexDeclaration = nullptr;    // 추가
+	FRHIGraphicsPipelineState* PipelineState = nullptr;    // 추가
+	FRHIBuffer* VertexBuffer = nullptr;
+
 
 	virtual void DrawViewports() override;
 };

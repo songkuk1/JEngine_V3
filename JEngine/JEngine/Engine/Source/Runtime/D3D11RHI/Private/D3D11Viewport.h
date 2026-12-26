@@ -19,10 +19,9 @@ public:
 	virtual void Present(bool bVSync) override;
 	
 	ID3D11RenderTargetView* GetBackBufferRTV() const { return BackBufferRTV.Get(); }
-	uint32_t GetSizeX() const { return SizeX; };
-	uint32_t GetSizeY() const { return SizeY; };
 
-
+	virtual uint32_t GetSizeX() const override { return SizeX; }
+	virtual uint32_t GetSizeY() const override { return SizeY; }
 
 
 private:
